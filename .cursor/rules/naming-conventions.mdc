@@ -1,0 +1,25 @@
+---
+description: Naming conventions for files, components, stores, schemas and use cases
+alwaysApply: true
+---
+
+# Naming Conventions
+
+Follow existing naming patterns consistently across the project.
+
+## Files and symbols
+
+- Pages/components: `PascalCase.tsx` (for example `AltaGrupo.tsx`).
+- Feature stores: `camelCaseStore.ts` exporting `useXxxStore` hook.
+- Zod schemas: `camelCaseSchema.ts` with `altaXxxSchema`/`editarXxxSchema`.
+- Inferred form types: `AltaXxxFormValues` / `EditarXxxFormValues`.
+- Use cases: `PascalCase.ts` with action intent (`GetXxx`, `CreateXxx`, `UpdateXxx`).
+- Repository interfaces: `IXxxRepository.ts`.
+- Mock repositories: `MockXxxRepository.ts`.
+- UI primitives in `shared/components/ui`: `kebab-case.tsx` (`button.tsx`, `input.tsx`).
+
+## General rules
+
+- Preserve existing Spanish domain terms when already used by the feature.
+- Prefer semantic names over abbreviations.
+- Keep naming stable when refactoring to avoid unnecessary churn.

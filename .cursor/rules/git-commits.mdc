@@ -1,0 +1,55 @@
+---
+description: Git commit message conventions using Conventional Commits
+alwaysApply: true
+---
+
+# Git Commit Conventions
+
+Follow the [Conventional Commits](https://www.conventionalcommits.org/) specification.
+
+## Format
+
+```
+<type>(<scope>): <short description>
+
+[optional body]
+
+[optional footer(s)]
+```
+
+## Allowed types
+
+| Type       | Use when                                                     |
+|------------|--------------------------------------------------------------|
+| `feat`     | Adds a new feature or capability                             |
+| `fix`      | Fixes a bug                                                  |
+| `refactor` | Code change that neither adds a feature nor fixes a bug      |
+| `style`    | Formatting, missing semicolons, etc. (no logic change)       |
+| `chore`    | Tooling, config, dependencies, build scripts                 |
+| `docs`     | Documentation only (README, comments, rules)                 |
+| `test`     | Adding or updating tests                                     |
+| `perf`     | Performance improvement                                      |
+| `revert`   | Reverts a previous commit                                    |
+
+## Scope (optional)
+
+Use the feature or area name: `auth`, `usuarios`, `roles`, `grupos`, `routing`, `ui`, etc.
+
+## Rules
+
+- Subject line in **lowercase**, imperative mood, no period at the end.
+- Keep the subject line under **72 characters**.
+- Use the body to explain **why**, not what.
+- Mark breaking changes with `!` after the type or a `BREAKING CHANGE:` footer.
+- Don't use trailers flag
+
+## Examples
+
+```
+feat(auth): add remember-me checkbox to login form
+fix(usuarios): prevent duplicate email on alta flow
+refactor(grupos): extract grupo schema to dedicated file
+chore: update vite to 6.3.5
+docs: update README with project structure section
+feat!: replace mock repos with real API client
+```

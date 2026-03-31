@@ -1,0 +1,32 @@
+---
+description: How to add routes and protect them with loader-based guards
+alwaysApply: false
+---
+
+# Routing and Guards
+
+Use React Router with loader-based guards.
+
+## Project routing model
+
+- Protected app routes are nested under `/` and guarded with `loader: requireAuth`.
+- Guest-only pages (for example, login) should use `loader: requireGuest`.
+- Guards live in `src/app/guards/` and must redirect via `throw redirect(...)`.
+
+## When adding a new route
+
+1. Create page component under the feature `presentation/pages/`.
+2. Import it in `src/app/routes.tsx`.
+3. Add route entry in the correct protected or guest section.
+4. If route access changes, create/update guard loader in `src/app/guards/`.
+
+## Guard rules
+
+- Do not return JSX from guard loaders.
+- Return `null` when access is granted.
+- Use explicit redirect targets (`/login`, `/`, or a feature path).
+
+## References in this codebase
+
+- `src/app/routes.tsx`
+- `src/app/guards/authGuard.ts`

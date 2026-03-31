@@ -1,0 +1,36 @@
+---
+description: How to build forms using React Hook Form, Zod and zodResolver
+alwaysApply: false
+---
+
+# Forms Pattern
+
+Build forms with `react-hook-form` + `zod` + `zodResolver`.
+
+## Required flow
+
+1. Define schema(s) in `presentation/schemas/<name>Schema.ts`.
+2. Export inferred types with `z.infer<typeof schema>`.
+3. Initialize form with:
+   - `useForm<FormValues>({ resolver: zodResolver(schema), defaultValues })`
+4. Render fields using shared form primitives from `shared/components/ui/form`.
+
+## UI primitives to use
+
+- `Form`
+- `FormField`
+- `FormItem`
+- `FormLabel`
+- `FormControl`
+- `FormMessage`
+
+## Conventions
+
+- Use one schema per operation when behavior differs (`altaXxxSchema`, `editarXxxSchema`).
+- Keep validation rules/messages inside schema files, not inline in pages.
+- Keep form value types derived from schema (avoid duplicated manual types).
+
+## References in this codebase
+
+- `src/features/auth/presentation/pages/Login.tsx`
+- `src/features/grupos/presentation/schemas/grupoSchema.ts`

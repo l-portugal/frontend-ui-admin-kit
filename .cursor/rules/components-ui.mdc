@@ -1,0 +1,32 @@
+---
+description: Where to place UI components - shared primitives vs feature-specific
+alwaysApply: false
+---
+
+# UI Components Placement
+
+Choose component location by reuse scope.
+
+## Placement rules
+
+- `src/shared/components/ui/`
+  - Base UI primitives (design-system style).
+  - Generic, no business/domain behavior.
+  - Keep API compatible with existing primitives unless intentionally extending them.
+
+- `src/shared/components/`
+  - Cross-feature app components (for example `Stepper.tsx`, `TablePagination.tsx`).
+  - Can include composition/business-agnostic behavior used by multiple screens.
+
+- `src/features/<feature>/presentation/components/`
+  - Feature-specific components used only inside one feature.
+  - Keep local until there is a clear reuse case.
+
+## Promotion guideline
+
+If a feature component is needed by two or more features, move it to `src/shared/components/`.
+
+## Avoid
+
+- Putting feature business logic inside `shared/components/ui/`.
+- Importing feature-specific components across unrelated features.

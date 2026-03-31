@@ -1,0 +1,32 @@
+---
+description: When to use React Context vs Zustand for state management
+alwaysApply: false
+---
+# State Management: Context vs Zustand
+
+## Use React Context when
+
+- State changes **rarely** (auth, theme, language, feature flags).
+- It is a **cross-cutting concern** shared across the entire app.
+- You do **not** need granular selectors (e.g. many components only need one or two values).
+
+## Use Zustand when
+
+- State **belongs to a specific feature** (item lists, filters, loading state, form state).
+- State **changes frequently**.
+- **Multiple components** need different slices of the same state (selectors avoid unnecessary re-renders).
+- You want **DevTools** support for debugging (e.g. Redux DevTools).
+
+## Examples in this project
+
+- **Context**: `AuthContext`, `ThemeContext`.
+- **Zustand**: `usuariosStore`, and future feature stores such as `rolesStore`, `gruposStore`.
+
+## Quick reference
+
+| Criterion            | Prefer Context | Prefer Zustand   |
+|----------------------|----------------|------------------|
+| Update frequency     | Rare           | Frequent         |
+| Scope                 | App-wide       | Feature / screen |
+| Selectors needed      | No             | Yes              |
+| DevTools / debugging  | Not required   | Useful           |

@@ -1,0 +1,51 @@
+---
+description: How to structure a new feature using Clean Architecture layers
+alwaysApply: false
+---
+
+# Feature Architecture
+
+Use a feature-oriented structure under `src/features/<feature-name>/` with layered boundaries.
+
+## Layer responsibilities
+
+- `domain/entities/`: Pure types/entities. No React imports and no infra dependencies.
+- `domain/repositories/`: Contracts only, usually `IXxxRepository`.
+- `infrastructure/repositories/`: Concrete implementations (start with `MockXxxRepository` when backend is not ready).
+- `application/use-cases/`: Classes that orchestrate repository calls and expose `execute()`.
+- `presentation/pages/`: Route pages and screen-level containers.
+- `presentation/stores/`: Zustand stores that wire use-cases to UI state.
+- `presentation/schemas/`: Zod schemas and inferred form types.
+
+## Reference folder tree
+
+```text
+src/features/<feature-name>/
+  application/
+    use-cases/
+      GetXxx.ts
+      CreateXxx.ts
+  domain/
+    entities/
+      Xxx.ts
+    repositories/
+      IXxxRepository.ts
+  infrastructure/
+    repositories/
+      MockXxxRepository.ts
+  presentation/
+    pages/
+      XxxList.tsx
+      AltaXxx.tsx
+      EditarXxx.tsx
+    stores/
+      xxxStore.ts
+    schemas/
+      xxxSchema.ts
+```
+
+## Implementation notes
+
+- Keep business rules in `domain`/`application`; do not embed them inside pages.
+- Pages should consume store state/actions; stores should call use-cases.
+- Prefer one repository interface per feature aggregate and one implementation per data source.
